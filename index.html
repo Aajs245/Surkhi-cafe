@@ -1,0 +1,710 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Surkhi Cafe | Where Great Food Meets Beautiful Moments</title>
+<meta name="description" content="Surkhi Cafe — handcrafted food, signature coffee, cave-inspired interiors and rooftop seating in Bopal, Ahmedabad.">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Playfair+Display:ital,wght@0,400;0,500;0,600;0,700;0,800;1,500&family=Poppins:wght@300;400;500;600;700&display=swap" rel="stylesheet">
+<style>
+:root{
+  --terracotta:#8B3A2E;
+  --gold:#D8A35D;
+  --bg:#F7F2EC;
+  --dark:#2A211C;
+  --accent:#C96A4A;
+  --text:#333333;
+  --radius:26px;
+  --radius-sm:20px;
+  --ease:cubic-bezier(.4,0,.2,1);
+}
+*{margin:0;padding:0;box-sizing:border-box;}
+html{scroll-behavior:smooth;}
+body{
+  font-family:'Poppins',sans-serif;
+  background:var(--bg);
+  color:var(--text);
+  overflow-x:hidden;
+  line-height:1.7;
+}
+h1,h2,h3,h4{font-family:'Playfair Display',serif;color:var(--dark);font-weight:600;line-height:1.15;}
+a{text-decoration:none;color:inherit;}
+img{display:block;max-width:100%;}
+.container{max-width:1280px;margin:0 auto;padding:0 40px;}
+.eyebrow{
+  font-family:'Poppins',sans-serif;
+  letter-spacing:.22em;
+  text-transform:uppercase;
+  font-size:12.5px;
+  font-weight:600;
+  color:var(--terracotta);
+  display:inline-flex;
+  align-items:center;
+  gap:10px;
+}
+.eyebrow::before{content:'';width:22px;height:1px;background:var(--gold);display:inline-block;}
+section{padding:130px 0;position:relative;}
+@media(max-width:900px){section{padding:90px 0;} .container{padding:0 24px;}}
+
+/* Reveal animation base */
+.reveal{opacity:0;transform:translateY(36px);transition:opacity .9s var(--ease),transform .9s var(--ease);}
+.reveal.in{opacity:1;transform:translateY(0);}
+.reveal-left{opacity:0;transform:translateX(-60px);transition:opacity 1s var(--ease),transform 1s var(--ease);}
+.reveal-left.in{opacity:1;transform:translateX(0);}
+.reveal-right{opacity:0;transform:translateX(60px);transition:opacity 1s var(--ease),transform 1s var(--ease);}
+.reveal-right.in{opacity:1;transform:translateX(0);}
+.stagger .reveal:nth-child(1){transition-delay:.05s;}
+.stagger .reveal:nth-child(2){transition-delay:.15s;}
+.stagger .reveal:nth-child(3){transition-delay:.25s;}
+.stagger .reveal:nth-child(4){transition-delay:.35s;}
+.stagger .reveal:nth-child(5){transition-delay:.45s;}
+.stagger .reveal:nth-child(6){transition-delay:.55s;}
+
+/* Buttons */
+.btn{
+  display:inline-flex;align-items:center;justify-content:center;gap:10px;
+  padding:17px 38px;border-radius:100px;font-weight:600;font-size:14.5px;
+  letter-spacing:.03em;cursor:pointer;border:none;
+  transition:transform .45s var(--ease),box-shadow .45s var(--ease),background .3s var(--ease);
+  font-family:'Poppins',sans-serif;
+}
+.btn-primary{background:var(--terracotta);color:#fff;box-shadow:0 10px 30px -8px rgba(139,58,46,.55);}
+.btn-primary:hover{transform:translateY(-3px) scale(1.03);box-shadow:0 16px 40px -8px rgba(139,58,46,.65);}
+.btn-outline{background:transparent;color:#fff;border:1.5px solid rgba(255,255,255,.7);backdrop-filter:blur(6px);}
+.btn-outline:hover{background:rgba(255,255,255,.14);transform:translateY(-3px) scale(1.03);}
+.btn-dark{background:var(--dark);color:#fff;}
+.btn-dark:hover{transform:translateY(-3px) scale(1.03);box-shadow:0 14px 34px -10px rgba(42,33,28,.55);}
+
+/* NAVBAR */
+header{
+  position:fixed;top:0;left:0;width:100%;z-index:1000;
+  padding:26px 0;transition:all .5s var(--ease);
+}
+header.scrolled{
+  padding:14px 0;
+  background:rgba(247,242,236,.78);
+  backdrop-filter:blur(18px) saturate(160%);
+  box-shadow:0 8px 30px -12px rgba(42,33,28,.15);
+}
+.nav-inner{display:flex;align-items:center;justify-content:space-between;}
+.logo{font-family:'Playfair Display',serif;font-size:26px;font-weight:700;color:#fff;letter-spacing:.01em;transition:color .5s var(--ease);}
+header.scrolled .logo{color:var(--dark);}
+.logo span{color:var(--gold);}
+.nav-links{display:flex;gap:42px;list-style:none;}
+.nav-links a{
+  color:#fff;font-size:14.5px;font-weight:500;position:relative;transition:color .4s var(--ease);
+}
+header.scrolled .nav-links a{color:var(--dark);}
+.nav-links a::after{
+  content:'';position:absolute;left:0;bottom:-8px;height:1.5px;width:0;background:var(--gold);
+  transition:width .35s var(--ease);
+}
+.nav-links a:hover::after{width:100%;}
+.nav-right{display:flex;align-items:center;gap:28px;}
+.nav-cta{padding:13px 28px;font-size:13.5px;}
+.burger{display:none;flex-direction:column;gap:5px;cursor:pointer;z-index:1100;}
+.burger span{width:26px;height:2px;background:#fff;transition:.3s;}
+header.scrolled .burger span{background:var(--dark);}
+@media(max-width:900px){
+  .nav-links{position:fixed;top:0;right:-100%;width:78%;max-width:340px;height:100vh;
+    background:var(--dark);flex-direction:column;padding:120px 40px;gap:32px;transition:right .5s var(--ease);}
+  .nav-links.open{right:0;}
+  .nav-links a{color:#fff !important;font-size:19px;}
+  .nav-right .nav-cta{display:none;}
+  .burger{display:flex;}
+}
+
+/* HERO */
+.hero{
+  height:100vh;min-height:640px;position:relative;display:flex;align-items:center;justify-content:center;
+  overflow:hidden;
+}
+.hero-bg{
+  position:absolute;inset:0;background-size:cover;background-position:center;
+  background-image:url('https://images.unsplash.com/photo-1550966871-3ed3cdb5ed0c?auto=format&fit=crop&w=2000&q=80');
+  animation:heroZoom 18s ease-in-out infinite alternate;
+}
+@keyframes heroZoom{from{transform:scale(1);}to{transform:scale(1.12);}}
+.hero-overlay{
+  position:absolute;inset:0;
+  background:linear-gradient(180deg,rgba(42,33,28,.55) 0%,rgba(42,33,28,.45) 45%,rgba(42,33,28,.85) 100%);
+}
+.particle{
+  position:absolute;border-radius:50%;background:radial-gradient(circle,rgba(216,163,93,.9),transparent 70%);
+  pointer-events:none;opacity:.55;animation:floatUp linear infinite;
+}
+@keyframes floatUp{
+  0%{transform:translateY(0) translateX(0);opacity:0;}
+  10%{opacity:.6;}
+  90%{opacity:.4;}
+  100%{transform:translateY(-100vh) translateX(20px);opacity:0;}
+}
+.hero-content{position:relative;z-index:5;text-align:center;color:#fff;max-width:900px;padding:0 24px;}
+.hero-content .eyebrow{color:var(--gold);margin-bottom:22px;}
+.hero-content .eyebrow::before{background:var(--gold);}
+.hero-content h1{
+  font-size:clamp(38px,6vw,74px);color:#fff;margin-bottom:26px;letter-spacing:-.01em;
+}
+.hero-content h1 .line{display:block;overflow:hidden;}
+.hero-content h1 .line span{display:inline-block;transform:translateY(110%);transition:transform 1s var(--ease);}
+.hero-content h1.in .line span{transform:translateY(0);}
+.hero-content h1 .line:nth-child(1) span{transition-delay:.15s;}
+.hero-content h1 .line:nth-child(2) span{transition-delay:.3s;}
+.hero-content p{
+  font-size:18px;color:rgba(255,255,255,.88);max-width:620px;margin:0 auto 44px;font-weight:300;
+  opacity:0;transform:translateY(20px);transition:opacity 1s var(--ease) .6s, transform 1s var(--ease) .6s;
+}
+.hero-content p.in{opacity:1;transform:translateY(0);}
+.hero-buttons{display:flex;gap:20px;justify-content:center;flex-wrap:wrap;
+  opacity:0;transform:translateY(20px);transition:opacity 1s var(--ease) .85s, transform 1s var(--ease) .85s;}
+.hero-buttons.in{opacity:1;transform:translateY(0);}
+.scroll-indicator{
+  position:absolute;bottom:38px;left:50%;transform:translateX(-50%);z-index:5;color:#fff;
+  display:flex;flex-direction:column;align-items:center;gap:10px;font-size:11px;letter-spacing:.2em;
+  text-transform:uppercase;opacity:.75;
+}
+.scroll-indicator .stick{width:1.5px;height:38px;background:rgba(255,255,255,.5);position:relative;overflow:hidden;}
+.scroll-indicator .stick::after{content:'';position:absolute;top:0;left:0;width:100%;height:40%;background:var(--gold);
+  animation:scrollDown 2s ease-in-out infinite;}
+@keyframes scrollDown{0%{top:-40%;}100%{top:110%;}}
+
+/* SECTION HEADERS */
+.section-head{max-width:640px;margin-bottom:64px;}
+.section-head.center{margin-left:auto;margin-right:auto;text-align:center;}
+.section-head h2{font-size:clamp(30px,4vw,46px);margin-top:16px;}
+.section-head p{color:#6b6058;font-size:16px;margin-top:16px;}
+
+/* ABOUT */
+.about-grid{display:grid;grid-template-columns:1fr 1fr;gap:80px;align-items:center;}
+.about-img{position:relative;border-radius:var(--radius);overflow:hidden;box-shadow:0 40px 70px -30px rgba(42,33,28,.35);}
+.about-img img{height:600px;width:100%;object-fit:cover;transition:transform 1.2s var(--ease);}
+.about-img:hover img{transform:scale(1.06);}
+.about-badge{
+  position:absolute;bottom:26px;left:26px;background:rgba(247,242,236,.9);backdrop-filter:blur(10px);
+  border-radius:var(--radius-sm);padding:18px 26px;box-shadow:0 15px 35px -12px rgba(0,0,0,.25);
+}
+.about-badge .num{font-family:'Playfair Display',serif;font-size:30px;color:var(--terracotta);font-weight:700;}
+.about-badge .lbl{font-size:12px;letter-spacing:.08em;text-transform:uppercase;color:var(--dark);}
+.about-text h2{font-size:clamp(28px,4vw,42px);margin:16px 0 22px;}
+.about-text p{color:#5c534c;margin-bottom:18px;font-size:15.5px;}
+.about-points{margin-top:30px;display:grid;grid-template-columns:1fr 1fr;gap:18px;}
+.about-point{display:flex;align-items:center;gap:12px;font-size:14.5px;font-weight:500;color:var(--dark);}
+.about-point .dot{width:8px;height:8px;border-radius:50%;background:var(--gold);flex-shrink:0;}
+@media(max-width:900px){.about-grid{grid-template-columns:1fr;gap:44px;}.about-img img{height:420px;}.about-points{grid-template-columns:1fr;}}
+
+/* MENU CARDS */
+.menu-grid{display:grid;grid-template-columns:repeat(auto-fill,minmax(270px,1fr));gap:34px;}
+.menu-card{
+  background:#fff;border-radius:var(--radius);overflow:hidden;position:relative;
+  box-shadow:0 12px 32px -16px rgba(42,33,28,.18);
+  transition:transform .5s var(--ease),box-shadow .5s var(--ease);
+  border:1.5px solid transparent;
+}
+.menu-card:hover{transform:translateY(-10px);box-shadow:0 30px 55px -20px rgba(42,33,28,.3);border-color:var(--gold);}
+.menu-card .img-wrap{height:230px;overflow:hidden;}
+.menu-card .img-wrap img{width:100%;height:100%;object-fit:cover;transition:transform .7s var(--ease);}
+.menu-card:hover .img-wrap img{transform:scale(1.12);}
+.menu-card-body{padding:24px 26px 28px;}
+.menu-card-top{display:flex;justify-content:space-between;align-items:baseline;gap:10px;margin-bottom:8px;}
+.menu-card-top h4{font-size:19px;}
+.menu-card-top .price{color:var(--terracotta);font-weight:700;font-family:'Playfair Display',serif;font-size:18px;white-space:nowrap;}
+.menu-card-body p{font-size:13.5px;color:#7a716a;}
+
+/* EXPERIENCE */
+.exp-row{display:grid;grid-template-columns:1fr 1fr;gap:70px;align-items:center;margin-bottom:110px;}
+.exp-row:last-child{margin-bottom:0;}
+.exp-row.rev .exp-img{order:2;}
+.exp-row.rev .exp-txt{order:1;}
+.exp-img{border-radius:var(--radius);overflow:hidden;box-shadow:0 30px 60px -25px rgba(42,33,28,.3);}
+.exp-img img{width:100%;height:420px;object-fit:cover;transition:transform 1s var(--ease);}
+.exp-img:hover img{transform:scale(1.07);}
+.exp-tag{font-size:13px;letter-spacing:.12em;text-transform:uppercase;color:var(--gold);font-weight:600;margin-bottom:10px;display:block;}
+.exp-txt h3{font-size:clamp(24px,3.2vw,34px);margin-bottom:14px;}
+.exp-txt p{color:#5c534c;font-size:15.5px;max-width:440px;}
+@media(max-width:900px){
+  .exp-row,.exp-row.rev{grid-template-columns:1fr;gap:28px;margin-bottom:60px;}
+  .exp-row.rev .exp-img,.exp-row.rev .exp-txt{order:0;}
+  .exp-img img{height:280px;}
+}
+
+/* GALLERY MASONRY */
+.gallery-grid{
+  display:grid;grid-template-columns:repeat(4,1fr);grid-auto-rows:190px;gap:20px;
+}
+.gallery-item{
+  position:relative;border-radius:var(--radius-sm);overflow:hidden;cursor:pointer;
+}
+.gallery-item img{width:100%;height:100%;object-fit:cover;transition:transform .8s var(--ease);}
+.gallery-item:hover img{transform:scale(1.15);}
+.gallery-item::after{
+  content:'';position:absolute;inset:0;background:linear-gradient(180deg,transparent 40%,rgba(42,33,28,.75) 100%);
+  opacity:0;transition:opacity .5s var(--ease);
+}
+.gallery-item:hover::after{opacity:1;}
+.gallery-item span{
+  position:absolute;bottom:16px;left:18px;color:#fff;font-size:13px;font-weight:500;letter-spacing:.03em;
+  opacity:0;transform:translateY(10px);transition:all .5s var(--ease);z-index:2;
+}
+.gallery-item:hover span{opacity:1;transform:translateY(0);}
+.gallery-item.tall{grid-row:span 2;}
+.gallery-item.wide{grid-column:span 2;}
+@media(max-width:900px){
+  .gallery-grid{grid-template-columns:repeat(2,1fr);grid-auto-rows:150px;}
+  .gallery-item.wide{grid-column:span 2;}
+}
+
+/* WHY CHOOSE US */
+.why-grid{display:grid;grid-template-columns:repeat(3,1fr);gap:30px;}
+.why-card{
+  background:#fff;border-radius:var(--radius);padding:38px 32px;text-align:left;
+  box-shadow:0 10px 30px -18px rgba(42,33,28,.18);transition:transform .5s var(--ease),box-shadow .5s var(--ease);
+}
+.why-card:hover{transform:translateY(-8px);box-shadow:0 24px 45px -20px rgba(42,33,28,.25);}
+.why-icon{
+  width:56px;height:56px;border-radius:16px;background:linear-gradient(135deg,var(--terracotta),var(--accent));
+  display:flex;align-items:center;justify-content:center;font-size:24px;margin-bottom:20px;color:#fff;
+}
+.why-card h4{font-size:19px;margin-bottom:10px;}
+.why-card p{font-size:14px;color:#7a716a;}
+@media(max-width:900px){.why-grid{grid-template-columns:1fr;}}
+
+/* REVIEWS */
+.reviews-section{background:var(--dark);overflow:hidden;}
+.reviews-section .section-head h2,.reviews-section .section-head p{color:#f2ece3;}
+.reviews-section .eyebrow{color:var(--gold);}
+.reviews-section .eyebrow::before{background:var(--gold);}
+.carousel-track-wrap{position:relative;width:100%;overflow:hidden;
+  -webkit-mask-image:linear-gradient(90deg,transparent,#000 6%,#000 94%,transparent);
+  mask-image:linear-gradient(90deg,transparent,#000 6%,#000 94%,transparent);}
+.carousel-track{display:flex;gap:28px;width:max-content;animation:scrollLeft 46s linear infinite;}
+.carousel-track-wrap:hover .carousel-track{animation-play-state:paused;}
+@keyframes scrollLeft{from{transform:translateX(0);}to{transform:translateX(-50%);}}
+.review-card{
+  width:300px;height:300px;flex-shrink:0;border-radius:var(--radius);
+  background:rgba(255,255,255,.06);border:1px solid rgba(255,255,255,.12);
+  backdrop-filter:blur(16px);box-shadow:0 20px 45px -20px rgba(0,0,0,.5);
+  padding:30px;display:flex;flex-direction:column;justify-content:space-between;
+  transition:transform .45s var(--ease),background .45s var(--ease);
+}
+.review-card:hover{transform:scale(1.045);background:rgba(255,255,255,.1);}
+.review-stars{color:var(--gold);font-size:15px;letter-spacing:2px;}
+.review-text{font-size:14.5px;color:#e8e1d8;font-weight:300;line-height:1.65;overflow:hidden;display:-webkit-box;-webkit-line-clamp:5;-webkit-box-orient:vertical;}
+.review-foot{display:flex;align-items:center;gap:14px;}
+.review-foot img{width:46px;height:46px;border-radius:50%;object-fit:cover;border:2px solid var(--gold);}
+.review-name{font-size:14.5px;font-weight:600;color:#fff;}
+.review-date{font-size:12px;color:#a89e93;}
+
+/* STATS */
+.stats-section{background:linear-gradient(135deg,var(--terracotta),var(--accent));}
+.stats-grid{display:grid;grid-template-columns:repeat(4,1fr);gap:40px;text-align:center;}
+.stat-num{font-family:'Playfair Display',serif;font-size:clamp(38px,5vw,56px);color:#fff;font-weight:700;}
+.stat-lbl{color:rgba(255,255,255,.85);font-size:13.5px;letter-spacing:.08em;text-transform:uppercase;margin-top:8px;}
+@media(max-width:900px){.stats-grid{grid-template-columns:repeat(2,1fr);gap:40px 20px;}}
+
+/* VISIT */
+.visit-grid{display:grid;grid-template-columns:1.15fr 1fr;gap:50px;align-items:stretch;}
+.visit-map{border-radius:var(--radius);overflow:hidden;box-shadow:0 30px 60px -25px rgba(42,33,28,.28);min-height:460px;}
+.visit-map iframe{width:100%;height:100%;border:0;min-height:460px;}
+.visit-card{
+  background:#fff;border-radius:var(--radius);padding:48px 42px;box-shadow:0 20px 50px -25px rgba(42,33,28,.2);
+  display:flex;flex-direction:column;justify-content:center;
+}
+.visit-card h3{font-size:26px;margin-bottom:26px;}
+.visit-row{display:flex;gap:16px;margin-bottom:22px;align-items:flex-start;}
+.visit-row .ic{
+  width:42px;height:42px;border-radius:12px;background:rgba(139,58,46,.09);color:var(--terracotta);
+  display:flex;align-items:center;justify-content:center;flex-shrink:0;font-size:17px;
+}
+.visit-row .lbl{font-size:12px;letter-spacing:.08em;text-transform:uppercase;color:#a89e93;margin-bottom:4px;font-weight:600;}
+.visit-row .val{font-size:14.5px;color:var(--dark);font-weight:500;}
+.visit-buttons{display:flex;gap:14px;margin-top:14px;flex-wrap:wrap;}
+@media(max-width:900px){.visit-grid{grid-template-columns:1fr;}.visit-map{min-height:320px;}.visit-map iframe{min-height:320px;}}
+
+/* FOOTER */
+footer{background:var(--dark);color:#e8e1d8;padding:80px 0 30px;}
+.footer-grid{display:grid;grid-template-columns:1.4fr 1fr 1fr;gap:60px;margin-bottom:60px;}
+.footer-logo{font-family:'Playfair Display',serif;font-size:26px;color:#fff;margin-bottom:16px;}
+.footer-logo span{color:var(--gold);}
+.footer-col p{color:#a89e93;font-size:14px;max-width:280px;}
+.footer-col h5{font-size:14px;letter-spacing:.1em;text-transform:uppercase;color:var(--gold);margin-bottom:20px;font-weight:600;}
+.footer-col ul{list-style:none;display:flex;flex-direction:column;gap:12px;}
+.footer-col a{color:#c9beb2;font-size:14.5px;transition:color .3s;}
+.footer-col a:hover{color:#fff;}
+.footer-social{display:flex;gap:14px;margin-top:20px;}
+.footer-social a{
+  width:42px;height:42px;border-radius:50%;border:1px solid rgba(255,255,255,.18);
+  display:flex;align-items:center;justify-content:center;transition:.35s var(--ease);font-size:16px;
+}
+.footer-social a:hover{background:var(--gold);border-color:var(--gold);transform:translateY(-3px);}
+.footer-bottom{border-top:1px solid rgba(255,255,255,.1);padding-top:26px;text-align:center;font-size:13px;color:#8b8177;}
+@media(max-width:900px){.footer-grid{grid-template-columns:1fr;gap:36px;}}
+
+/* Floating decorative shapes */
+.deco{position:absolute;border-radius:50%;filter:blur(60px);opacity:.35;pointer-events:none;z-index:0;}
+.deco-1{width:340px;height:340px;background:var(--gold);top:-100px;right:-100px;}
+.deco-2{width:280px;height:280px;background:var(--terracotta);bottom:-80px;left:-80px;}
+.rel{position:relative;z-index:1;}
+
+/* Reduced motion */
+@media (prefers-reduced-motion:reduce){
+  *{animation-duration:.001ms !important;transition-duration:.001ms !important;}
+}
+::selection{background:var(--gold);color:#fff;}
+:focus-visible{outline:2px solid var(--gold);outline-offset:3px;}
+</style>
+</head>
+<body>
+
+<!-- NAVBAR -->
+<header id="navbar">
+  <div class="container nav-inner">
+    <a href="#home" class="logo">Surkhi <span>Cafe</span></a>
+    <nav>
+      <ul class="nav-links" id="navLinks">
+        <li><a href="#home">Home</a></li>
+        <li><a href="#about">About</a></li>
+        <li><a href="#menu">Menu Highlights</a></li>
+        <li><a href="#gallery">Gallery</a></li>
+        <li><a href="#reviews">Reviews</a></li>
+        <li><a href="#visit">Visit</a></li>
+      </ul>
+    </nav>
+    <div class="nav-right">
+      <a href="#visit" class="btn btn-primary nav-cta">Reserve Table</a>
+      <div class="burger" id="burger"><span></span><span></span><span></span></div>
+    </div>
+  </div>
+</header>
+
+<!-- HERO -->
+<section class="hero" id="home">
+  <div class="hero-bg"></div>
+  <div class="hero-overlay"></div>
+  <div id="particles"></div>
+  <div class="hero-content">
+    <span class="eyebrow">Bopal, Ahmedabad</span>
+    <h1 id="heroHeading">
+      <span class="line"><span>Where Great Food Meets</span></span>
+      <span class="line"><span>Beautiful Moments.</span></span>
+    </h1>
+    <p id="heroPara">Experience handcrafted food, signature coffee, cozy cave-inspired interiors, rooftop seating, and unforgettable moments at Surkhi Cafe.</p>
+    <div class="hero-buttons" id="heroButtons">
+      <a href="#menu" class="btn btn-primary">Explore Menu</a>
+      <a href="#visit" class="btn btn-outline">Reserve Table</a>
+    </div>
+  </div>
+  <div class="scroll-indicator"><span>Scroll</span><div class="stick"></div></div>
+</section>
+
+<!-- ABOUT -->
+<section id="about">
+  <div class="container about-grid">
+    <div class="about-img reveal-left">
+      <img src="https://images.unsplash.com/photo-1590846406792-0adc7f938f1d?auto=format&fit=crop&w=900&q=80" alt="Cave-inspired interior seating at Surkhi Cafe">
+      <div class="about-badge"><div class="num">5+</div><div class="lbl">Years Serving</div></div>
+    </div>
+    <div class="about-text reveal-right">
+      <span class="eyebrow">Our Story</span>
+      <h2>Crafted for Conversations</h2>
+      <p>Step inside Surkhi Cafe and the city fades away. Our cave-inspired dining room wraps you in warm, textured walls and soft amber light — a space built for lingering, not rushing.</p>
+      <p>Head upstairs to our open rooftop for golden-hour views and cool evening air, or settle into our calm indoor seating with a book and a slow cup of coffee. Every corner is quietly Instagram-worthy, and every table is set for friends, family, and the moments in between.</p>
+      <div class="about-points">
+        <div class="about-point"><span class="dot"></span>Cave-inspired ambience</div>
+        <div class="about-point"><span class="dot"></span>Open rooftop seating</div>
+        <div class="about-point"><span class="dot"></span>Calm indoor dining</div>
+        <div class="about-point"><span class="dot"></span>Instagram-worthy interiors</div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- MENU HIGHLIGHTS -->
+<section id="menu" style="background:#fff;">
+  <div class="container">
+    <div class="section-head center reveal">
+      <span class="eyebrow">Handcrafted, Daily</span>
+      <h2>Signature Menu Highlights</h2>
+      <p>A few favourites our regulars keep coming back for.</p>
+    </div>
+    <div class="menu-grid stagger" id="menuGrid"></div>
+  </div>
+</section>
+
+<!-- SPECIAL EXPERIENCE -->
+<section style="background:var(--bg);">
+  <div class="container">
+    <div class="section-head center reveal">
+      <span class="eyebrow">More Than a Meal</span>
+      <h2>The Surkhi Experience</h2>
+    </div>
+    <div id="expWrap"></div>
+  </div>
+</section>
+
+<!-- GALLERY -->
+<section id="gallery" style="background:#fff;">
+  <div class="container">
+    <div class="section-head center reveal">
+      <span class="eyebrow">Moments Worth Sharing</span>
+      <h2>Gallery</h2>
+    </div>
+    <div class="gallery-grid" id="galleryGrid"></div>
+  </div>
+</section>
+
+<!-- WHY CHOOSE US -->
+<section style="background:var(--bg);">
+  <div class="container">
+    <div class="section-head center reveal">
+      <span class="eyebrow">The Surkhi Promise</span>
+      <h2>Why Choose Us</h2>
+    </div>
+    <div class="why-grid stagger" id="whyGrid"></div>
+  </div>
+</section>
+
+<!-- REVIEWS -->
+<section id="reviews" class="reviews-section">
+  <div class="container">
+    <div class="section-head center reveal">
+      <span class="eyebrow">Loved By Guests</span>
+      <h2>What People Are Saying</h2>
+    </div>
+  </div>
+  <div class="carousel-track-wrap">
+    <div class="carousel-track" id="carouselTrack"></div>
+  </div>
+</section>
+
+<!-- STATS -->
+<section class="stats-section">
+  <div class="container">
+    <div class="stats-grid">
+      <div class="reveal"><div class="stat-num" data-target="1200" data-suffix="+">0</div><div class="stat-lbl">Happy Customers</div></div>
+      <div class="reveal"><div class="stat-num" data-target="4.4" data-suffix="★" data-decimal="1">0</div><div class="stat-lbl">Google Rating</div></div>
+      <div class="reveal"><div class="stat-num" data-target="300" data-suffix="+">0</div><div class="stat-lbl">Menu Choices</div></div>
+      <div class="reveal"><div class="stat-num" data-target="5" data-suffix="+">0</div><div class="stat-lbl">Years Serving</div></div>
+    </div>
+  </div>
+</section>
+
+<!-- VISIT -->
+<section id="visit" style="background:#fff;">
+  <div class="container">
+    <div class="section-head center reveal">
+      <span class="eyebrow">Come Say Hello</span>
+      <h2>Visit Surkhi Cafe</h2>
+    </div>
+    <div class="visit-grid">
+      <div class="visit-map reveal-left">
+        <iframe src="https://www.google.com/maps?q=A-302,%20Inceptum,%20Maruti%20Road,%20Bopal,%20Ahmedabad,%20Gujarat&output=embed" allowfullscreen loading="lazy"></iframe>
+      </div>
+      <div class="visit-card reveal-right">
+        <h3>Find Us</h3>
+        <div class="visit-row"><div class="ic">&#128205;</div><div><div class="lbl">Address</div><div class="val">Surkhi Cafe, A-302, Inceptum, Maruti Road, Opp. Hotel Planet Landmark, Bopal, Ahmedabad, Gujarat</div></div></div>
+        <div class="visit-row"><div class="ic">&#128222;</div><div><div class="lbl">Phone</div><div class="val">+91 95100 06189</div></div></div>
+        <div class="visit-row"><div class="ic">&#128337;</div><div><div class="lbl">Timing</div><div class="val">12 PM – 11 PM, Daily</div></div></div>
+        <div class="visit-buttons">
+          <a href="https://www.google.com/maps?q=A-302,%20Inceptum,%20Maruti%20Road,%20Bopal,%20Ahmedabad,%20Gujarat" target="_blank" class="btn btn-dark">Get Directions</a>
+          <a href="https://wa.me/919510006189" target="_blank" class="btn btn-primary">Reserve Table</a>
+        </div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- FOOTER -->
+<footer>
+  <div class="container">
+    <div class="footer-grid">
+      <div class="footer-col">
+        <div class="footer-logo">Surkhi <span>Cafe</span></div>
+        <p>Handcrafted food, signature coffee, and beautiful moments — indoors, on the rooftop, or wherever you find your favourite table.</p>
+        <div class="footer-social">
+          <a href="#" aria-label="Instagram">&#128247;</a>
+          <a href="#" aria-label="Facebook">f</a>
+          <a href="https://wa.me/919510006189" target="_blank" aria-label="WhatsApp">&#128172;</a>
+        </div>
+      </div>
+      <div class="footer-col">
+        <h5>Quick Links</h5>
+        <ul>
+          <li><a href="#about">About</a></li>
+          <li><a href="#menu">Menu Highlights</a></li>
+          <li><a href="#gallery">Gallery</a></li>
+          <li><a href="#reviews">Reviews</a></li>
+          <li><a href="#visit">Visit</a></li>
+        </ul>
+      </div>
+      <div class="footer-col">
+        <h5>Opening Hours</h5>
+        <ul>
+          <li>Mon – Sun</li>
+          <li>12:00 PM – 11:00 PM</li>
+        </ul>
+      </div>
+    </div>
+    <div class="footer-bottom">&copy; <span id="year"></span> Surkhi Cafe, Bopal, Ahmedabad. All rights reserved.</div>
+  </div>
+</footer>
+
+<script>
+/* ---------- DATA ---------- */
+const menuItems=[
+ {name:"Loaded Nachos",desc:"Crisp tortillas, melted cheese, jalapeños & salsa",price:"₹249",img:"https://images.unsplash.com/photo-1513456852971-30c0b8199d4d?auto=format&fit=crop&w=700&q=80"},
+ {name:"Creamy Pesto Pasta",desc:"Basil pesto, parmesan, toasted pine nuts",price:"₹299",img:"https://images.unsplash.com/photo-1473093295043-cdd812d0e601?auto=format&fit=crop&w=700&q=80"},
+ {name:"Pink Sauce Pasta",desc:"Penne in a silky tomato-cream blend",price:"₹289",img:"https://images.unsplash.com/photo-1608897013039-887f21d8c804?auto=format&fit=crop&w=700&q=80"},
+ {name:"Mexican Hotpot",desc:"Spiced beans, corn, melted cheese skillet",price:"₹279",img:"https://images.unsplash.com/photo-1599974579688-8dbdd335c77f?auto=format&fit=crop&w=700&q=80"},
+ {name:"Lasagna",desc:"Layers of pasta, rich bolognese & cheese",price:"₹319",img:"https://images.unsplash.com/photo-1619895092538-128341789043?auto=format&fit=crop&w=700&q=80"},
+ {name:"Margherita Pizza",desc:"Wood-fired, San Marzano tomato, fresh basil",price:"₹329",img:"https://images.unsplash.com/photo-1574071318508-1cdbab80d002?auto=format&fit=crop&w=700&q=80"},
+ {name:"Spiced Black Bean Tacos",desc:"Charred tortillas, black beans, fresh salsa",price:"₹239",img:"https://images.unsplash.com/photo-1601924994987-69e26d50dc26?auto=format&fit=crop&w=700&q=80"},
+ {name:"Cold Brew Coffee",desc:"Slow-steeped 18 hours, smooth & bold",price:"₹179",img:"https://images.unsplash.com/photo-1461023058943-07fcbe16d735?auto=format&fit=crop&w=700&q=80"},
+ {name:"Cappuccino",desc:"Rich espresso, velvety steamed milk foam",price:"₹159",img:"https://images.unsplash.com/photo-1509042239860-f550ce710b93?auto=format&fit=crop&w=700&q=80"},
+ {name:"Mojito",desc:"Fresh mint, lime & a cooling fizz",price:"₹199",img:"https://images.unsplash.com/photo-1551538827-9c037cb4f32a?auto=format&fit=crop&w=700&q=80"},
+];
+
+const experiences=[
+ {tag:"01 · Artisan Coffee",title:"Artisan Coffee",text:"Beans roasted for depth, brewed by hand — every cup at Surkhi is its own quiet ritual.",img:"https://images.unsplash.com/photo-1495474472287-4d71bcdd2085?auto=format&fit=crop&w=900&q=80"},
+ {tag:"02 · Fresh Italian Pasta",title:"Fresh Italian Pasta",text:"Silky sauces, al dente pasta, and generous portions inspired by trattoria classics.",img:"https://images.unsplash.com/photo-1551183053-bf91a1d81141?auto=format&fit=crop&w=900&q=80"},
+ {tag:"03 · Wood Fired Pizza",title:"Wood Fired Pizza",text:"Blistered crusts and smoky char from our open wood-fired oven, fresh out every time.",img:"https://images.unsplash.com/photo-1548365328-8c6db3220e4c?auto=format&fit=crop&w=900&q=80"},
+ {tag:"04 · Rooftop Dining",title:"Rooftop Dining",text:"Open skies, string lights, and cool evening air — our rooftop is made for long dinners.",img:"https://images.unsplash.com/photo-1517248135467-4c7edcad34c4?auto=format&fit=crop&w=900&q=80"},
+ {tag:"05 · Read Books While Dining",title:"Read Books While Dining",text:"A calm corner, warm light, and no rush — bring a book and stay as long as you like.",img:"https://images.unsplash.com/photo-1481833761820-0509d3217039?auto=format&fit=crop&w=900&q=80"},
+ {tag:"06 · Birthday Celebrations",title:"Birthday Celebrations",text:"From quiet family dinners to full-table celebrations, we help make the day memorable.",img:"https://images.unsplash.com/photo-1464349095431-e9a21285b5f3?auto=format&fit=crop&w=900&q=80"},
+];
+
+const galleryImages=[
+ {img:"https://images.unsplash.com/photo-1552566626-52f8b828add9?auto=format&fit=crop&w=800&q=80",cap:"Interiors",cls:"tall"},
+ {img:"https://images.unsplash.com/photo-1533777857889-4be7c70b33f7?auto=format&fit=crop&w=800&q=80",cap:"Rooftop",cls:""},
+ {img:"https://images.unsplash.com/photo-1447933601403-0c6688de566e?auto=format&fit=crop&w=800&q=80",cap:"Coffee",cls:""},
+ {img:"https://images.unsplash.com/photo-1608219994488-0d0edbe22b32?auto=format&fit=crop&w=800&q=80",cap:"Pasta",cls:"wide"},
+ {img:"https://images.unsplash.com/photo-1548369937-47519962c11a?auto=format&fit=crop&w=800&q=80",cap:"Pizza",cls:""},
+ {img:"https://images.unsplash.com/photo-1568901346375-23c9450c58cd?auto=format&fit=crop&w=800&q=80",cap:"Burgers",cls:"tall"},
+ {img:"https://images.unsplash.com/photo-1551024506-0bccd828d307?auto=format&fit=crop&w=800&q=80",cap:"Desserts",cls:""},
+ {img:"https://images.unsplash.com/photo-1546171753-97d7676e4602?auto=format&fit=crop&w=800&q=80",cap:"Mocktails",cls:""},
+ {img:"https://images.unsplash.com/photo-1592861956120-e524fc739696?auto=format&fit=crop&w=800&q=80",cap:"Outdoor Seating",cls:"wide"},
+ {img:"https://images.unsplash.com/photo-1467003909585-2f8a72700288?auto=format&fit=crop&w=800&q=80",cap:"Wooden Tables",cls:""},
+];
+
+const whyItems=[
+ {ic:"&#127811;",title:"Fresh Ingredients",text:"Sourced daily, cooked to order, never sitting under a heat lamp."},
+ {ic:"&#128247;",title:"Instagram-Worthy Ambience",text:"Cave walls, warm light, and corners made for the perfect shot."},
+ {ic:"&#127958;&#65039;",title:"Indoor & Rooftop Dining",text:"Choose a cosy indoor table or open rooftop air — your call."},
+ {ic:"&#9749;",title:"Exceptional Coffee",text:"Small-batch roasted beans, brewed with real care every time."},
+ {ic:"&#127874;",title:"Birthday Celebrations",text:"We help plan the little details that make a day feel special."},
+ {ic:"&#128155;",title:"Friendly Staff",text:"Warm service that remembers your name and your usual order."},
+];
+
+const reviews=[
+ {name:"Aditi Shah",rating:5,text:"The cave-themed interiors are stunning — every corner is a photo opportunity. The Pink Sauce Pasta was the best I've had in Ahmedabad.",date:"June 2026",img:"https://randomuser.me/api/portraits/women/68.jpg"},
+ {name:"Rohan Mehta",rating:5,text:"Rooftop seating in the evening is unbeatable. Great coffee, calm atmosphere, and the staff were genuinely friendly throughout.",date:"May 2026",img:"https://randomuser.me/api/portraits/men/32.jpg"},
+ {name:"Priya Nair",rating:4,text:"Celebrated my birthday here and the team went out of their way to make it special. The Pesto Pasta deserves a special mention too.",date:"May 2026",img:"https://randomuser.me/api/portraits/women/45.jpg"},
+ {name:"Karan Patel",rating:5,text:"Beautiful ambience, beautiful food. The cold brew is exactly how I like it — smooth and not too strong. Will be back soon.",date:"April 2026",img:"https://randomuser.me/api/portraits/men/56.jpg"},
+ {name:"Sneha Joshi",rating:5,text:"Such a calm, cosy spot to just sit with a book and a cappuccino. The interiors feel straight out of a design magazine.",date:"April 2026",img:"https://randomuser.me/api/portraits/women/22.jpg"},
+ {name:"Yash Trivedi",rating:4,text:"Went for the rooftop and stayed for the Mexican Hotpot. Great value, generous portions, and lovely service all evening.",date:"March 2026",img:"https://randomuser.me/api/portraits/men/78.jpg"},
+];
+
+/* ---------- RENDER ---------- */
+document.getElementById('menuGrid').innerHTML = menuItems.map(m=>`
+  <div class="menu-card reveal">
+    <div class="img-wrap"><img src="${m.img}" alt="${m.name}" loading="lazy"></div>
+    <div class="menu-card-body">
+      <div class="menu-card-top"><h4>${m.name}</h4><span class="price">${m.price}</span></div>
+      <p>${m.desc}</p>
+    </div>
+  </div>`).join('');
+
+document.getElementById('expWrap').innerHTML = experiences.map((e,i)=>`
+  <div class="exp-row ${i%2!==0?'rev':''}">
+    <div class="exp-img ${i%2!==0?'reveal-right':'reveal-left'}"><img src="${e.img}" alt="${e.title}" loading="lazy"></div>
+    <div class="exp-txt ${i%2!==0?'reveal-left':'reveal-right'}">
+      <span class="exp-tag">${e.tag}</span>
+      <h3>${e.title}</h3>
+      <p>${e.text}</p>
+    </div>
+  </div>`).join('');
+
+document.getElementById('galleryGrid').innerHTML = galleryImages.map(g=>`
+  <div class="gallery-item ${g.cls} reveal"><img src="${g.img}" alt="${g.cap}" loading="lazy"><span>${g.cap}</span></div>`).join('');
+
+document.getElementById('whyGrid').innerHTML = whyItems.map(w=>`
+  <div class="why-card reveal"><div class="why-icon">${w.ic}</div><h4>${w.title}</h4><p>${w.text}</p></div>`).join('');
+
+function reviewCard(r){
+  return `<div class="review-card">
+    <div>
+      <div class="review-stars">${'★'.repeat(r.rating)}${'☆'.repeat(5-r.rating)}</div>
+      <p class="review-text" style="margin-top:14px;">${r.text}</p>
+    </div>
+    <div class="review-foot">
+      <img src="${r.img}" alt="${r.name}" loading="lazy">
+      <div><div class="review-name">${r.name}</div><div class="review-date">${r.date}</div></div>
+    </div>
+  </div>`;
+}
+document.getElementById('carouselTrack').innerHTML = [...reviews,...reviews].map(reviewCard).join('');
+
+document.getElementById('year').textContent = new Date().getFullYear();
+
+/* ---------- PARTICLES ---------- */
+const pWrap=document.getElementById('particles');
+for(let i=0;i<24;i++){
+  const p=document.createElement('div');
+  p.className='particle';
+  const size=Math.random()*5+3;
+  p.style.width=size+'px';p.style.height=size+'px';
+  p.style.left=Math.random()*100+'%';
+  p.style.bottom='-20px';
+  p.style.animationDuration=(Math.random()*12+10)+'s';
+  p.style.animationDelay=(Math.random()*10)+'s';
+  pWrap.appendChild(p);
+}
+
+/* ---------- NAVBAR SCROLL ---------- */
+const navbar=document.getElementById('navbar');
+window.addEventListener('scroll',()=>{
+  navbar.classList.toggle('scrolled', window.scrollY>40);
+});
+const burger=document.getElementById('burger');
+const navLinks=document.getElementById('navLinks');
+burger.addEventListener('click',()=>navLinks.classList.toggle('open'));
+navLinks.querySelectorAll('a').forEach(a=>a.addEventListener('click',()=>navLinks.classList.remove('open')));
+
+/* ---------- HERO ENTRANCE ---------- */
+window.addEventListener('load',()=>{
+  document.getElementById('heroHeading').classList.add('in');
+  document.getElementById('heroPara').classList.add('in');
+  document.getElementById('heroButtons').classList.add('in');
+});
+
+/* ---------- SCROLL REVEAL ---------- */
+const io=new IntersectionObserver((entries)=>{
+  entries.forEach(en=>{ if(en.isIntersecting){ en.target.classList.add('in'); } });
+},{threshold:.15});
+document.querySelectorAll('.reveal,.reveal-left,.reveal-right').forEach(el=>io.observe(el));
+
+/* ---------- COUNTERS ---------- */
+const counters=document.querySelectorAll('.stat-num');
+const counterIO=new IntersectionObserver((entries)=>{
+  entries.forEach(en=>{
+    if(en.isIntersecting){
+      const el=en.target;
+      const target=parseFloat(el.dataset.target);
+      const suffix=el.dataset.suffix||'';
+      const decimal=parseInt(el.dataset.decimal||'0');
+      let cur=0;
+      const step=target/60;
+      const anim=setInterval(()=>{
+        cur+=step;
+        if(cur>=target){cur=target;clearInterval(anim);}
+        el.textContent = (decimal? cur.toFixed(decimal) : Math.floor(cur)) + suffix;
+      },22);
+      counterIO.unobserve(el);
+    }
+  });
+},{threshold:.4});
+counters.forEach(c=>counterIO.observe(c));
+</script>
+</body>
+</html>
